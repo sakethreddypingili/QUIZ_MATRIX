@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz Matrix - Test Your Knowledge</title>
-    <link rel="shortcut icon" href="./icon_quiz_matrix.ico" type="image/x-icon">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="./src/css/styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
     <nav id="topNav">
         <div class="wrapper">
             <div class="brand">
-                <span class="brand-text">🎯 Quiz Matrix</span>
+                <span class="brand-text">Quiz Matrix</span>
             </div>
             <button class="hamburger" onclick="toggleNav()">☰</button>
             <ul class="menu" id="mainMenu">
@@ -25,32 +28,49 @@
     </nav>
 
     <div id="landingPage">
+        <canvas id="neural-matrix-canvas"></canvas>
         <div class="banner" id="home">
-            <h1>Test Your Knowledge</h1>
-            <p>Challenge yourself with thousands of questions across multiple categories</p>
-            <a href="#quiz" class="btn-primary" onclick="jumpToQuiz()">Start Quiz Now</a>
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h1>Test Your Knowledge</h1>
+                    <p>Challenge yourself with thousands of questions across multiple categories</p>
+                    <a href="#quiz" class="btn-primary" onclick="jumpToQuiz()">Start Quiz Now</a>
+                </div>
+                <div class="banner-graphic">
+                    <div class="cube-container">
+                        <div class="cube">
+                            <div class="cube-face front">?</div>
+                            <div class="cube-face back">✓</div>
+                            <div class="cube-face right">?</div>
+                            <div class="cube-face left">✓</div>
+                            <div class="cube-face top">?</div>
+                            <div class="cube-face bottom">✓</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <section id="about">
             <h2>Why Choose Quiz Matrix?</h2>
             <div class="features-grid">
                 <div class="feature-box">
-                    <div class="icon">📚</div>
+                    <div class="icon-wrapper"><i data-lucide="book-open"></i></div>
                     <h3>Multiple Categories</h3>
                     <p>From science to history, test your knowledge across diverse topics</p>
                 </div>
                 <div class="feature-box">
-                    <div class="icon">⏱️</div>
+                    <div class="icon-wrapper"><i data-lucide="timer"></i></div>
                     <h3>Timed Challenges</h3>
                     <p>Race against the clock and earn bonus points for quick answers</p>
                 </div>
                 <div class="feature-box">
-                    <div class="icon">🏆</div>
+                    <div class="icon-wrapper"><i data-lucide="trophy"></i></div>
                     <h3>Score Tracking</h3>
                     <p>Monitor your progress and improve with detailed statistics</p>
                 </div>
                 <div class="feature-box">
-                    <div class="icon">🎮</div>
+                    <div class="icon-wrapper"><i data-lucide="gamepad-2"></i></div>
                     <h3>Fun & Educational</h3>
                     <p>Learn while having fun with our engaging quiz format</p>
                 </div>
@@ -61,23 +81,23 @@
             <h2>Popular Quiz Categories</h2>
             <div class="topics-grid">
                 <div class="topic-box" onclick="beginQuiz('9')">
-                    <div class="topic-icon">🌍</div>
+                    <div class="topic-icon-wrapper"><i data-lucide="globe"></i></div>
                     <h3>General Knowledge</h3>
                 </div>
                 <div class="topic-box" onclick="beginQuiz('17')">
-                    <div class="topic-icon">🔬</div>
+                    <div class="topic-icon-wrapper"><i data-lucide="flask-conical"></i></div>
                     <h3>Science & Nature</h3>
                 </div>
                 <div class="topic-box" onclick="beginQuiz('18')">
-                    <div class="topic-icon">💻</div>
+                    <div class="topic-icon-wrapper"><i data-lucide="laptop"></i></div>
                     <h3>Computers</h3>
                 </div>
                 <div class="topic-box" onclick="beginQuiz('21')">
-                    <div class="topic-icon">⚽</div>
+                    <div class="topic-icon-wrapper"><i data-lucide="award"></i></div>
                     <h3>Sports</h3>
                 </div>
                 <div class="topic-box" onclick="beginQuiz('23')">
-                    <div class="topic-icon">📖</div>
+                    <div class="topic-icon-wrapper"><i data-lucide="history"></i></div>
                     <h3>History</h3>
                 </div>
             </div>
@@ -112,10 +132,10 @@
             <p>&copy; 2026 Quiz Matrix. All rights reserved.</p>
             <p>Challenge your mind, expand your knowledge</p>
             <div class="social-icons">
-                <a href="#" title="Facebook">📘</a>
-                <a href="#" title="Twitter">🐦</a>
-                <a href="#" title="Instagram">📷</a>
-                <a href="#" title="LinkedIn">💼</a>
+                <a href="#" title="Facebook"><i data-lucide="facebook"></i></a>
+                <a href="#" title="Twitter"><i data-lucide="twitter"></i></a>
+                <a href="#" title="Instagram"><i data-lucide="instagram"></i></a>
+                <a href="#" title="LinkedIn"><i data-lucide="linkedin"></i></a>
             </div>
         </footer>
     </div>
@@ -123,7 +143,7 @@
     <div id="quizSection">
         <div class="main-box">
             <div class="top-bar">
-                <h1> 🎯 Quiz Matrix </h1>
+                <h1>Quiz Matrix</h1>
                 <button class="btn-back" onclick="goHome()">← Back to Home</button>
             </div>
 
@@ -183,7 +203,7 @@
 
             <div class="summary-panel">
                 <div class="summary-header">
-                    <h2>Quiz Complete! 🎉</h2>
+                    <h2>Quiz Complete! <i data-lucide="party-popper" class="icon-inline"></i></h2>
                     <div class="score-badge">
                         <div class="points" id="totalPoints"></div>
                         <div class="points-label">Score</div>
@@ -218,6 +238,8 @@
         </div>
     </div>
 
-    <script src="scripts.js"></script>
+    <script src="./src/js/scripts.js"></script>
+    <script src="./src/js/quizGraphics.js"></script>
 </body>
+
 </html>
